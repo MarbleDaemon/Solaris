@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/game" },
+    { "path": "./apps/ai-training-ground" },
+    { "path": "./apps/testing-ground" }
+  ]
+}

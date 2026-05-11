@@ -1,0 +1,35 @@
+{
+  "name": "solar",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "clean": "pnpm -r clean",
+
+    "build": "pnpm run build:packages && pnpm run build:apps",
+
+    "build:packages": "pnpm --filter @solar/core build && pnpm --filter @solar/renderer-babylon build",
+    "build:apps": "pnpm --filter @solar/game build && pnpm --filter @solar/ai-training-ground build && pnpm --filter @solar/testing-ground build",
+
+    "watch:packages": "pnpm --parallel --filter @solar/core --filter @solar/renderer-babylon watch",
+
+    "dev:game": "pnpm --filter @solar/game dev",
+    "dev:ai": "pnpm --filter @solar/ai-training-ground dev",
+    "dev:testing": "pnpm --filter @solar/testing-ground dev",
+
+    "test": "pnpm -r test",
+    "typecheck": "tsc -b tsconfig.packages.json tsconfig.apps.json"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@webgpu/types": "^0.1.64",
+    "jest": "^30.0.0",
+    "ts-jest": "^29.4.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

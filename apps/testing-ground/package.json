@@ -1,0 +1,25 @@
+{
+  "name": "@solar/testing-ground",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@solar/core": "workspace:*",
+    "@solar/renderer-babylon": "workspace:*",
+    "@babylonjs/core": "^9.1.0",
+    "@babylonjs/loaders": "^9.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.0.0",
+    "vite": "^7.0.0"
+  },
+  "scripts": {
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "echo \"No app tests yet\""
+  },
+  "optionalDependencies": {
+    "rimraf": "^6.0.0"
+  }
+}
